@@ -1,0 +1,22 @@
+package com.mca.ritesh;
+
+public class Save {
+	public static void main(String[] args) {
+		try {
+			
+			String url = "jdbc:postgresql://localhost:5432/College";
+			String user = "postgres";
+			String password = "root";
+			
+			//Step 1: Load the Drive
+			Class.forName("org.postgresql.Driver");
+			
+			//Step 2: Establish the connection
+			Connection con = DriverManager.getConnection(url,user,password);
+			
+		} catch (ClassNotFoundException e) {
+			
+			e.printStackTrace();
+		}
+	}
+}

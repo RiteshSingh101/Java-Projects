@@ -1,0 +1,11 @@
+package com.mca.ritesh;
+
+public class Fetch {
+	public static void main(String[] args) {
+		try {
+			
+		} catch(ClassNotFoundException e) {
+			e.printStackTrace();
+		}
+	}
+}

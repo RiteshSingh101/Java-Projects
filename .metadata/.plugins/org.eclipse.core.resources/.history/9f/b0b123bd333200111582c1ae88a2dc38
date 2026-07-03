@@ -1,0 +1,23 @@
+package com.mca.ritesh;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+public class Fetch {
+	public static void main(String[] args) {
+		try {
+			String url = "jdbc:postgresql://localhost:5432/College";
+			String user = "postgres";
+			String password = "root";
+			
+			System.out.println("JDBC Connection...");
+			//Step 1: Load the Driver
+			Class.forName("org.postgresql.Driver");
+			System.out.println("Driver loaded");
+			
+			//Step 2: Establish the connection
+			Connection con = DriverManager.getConnection(url,user,password);
+		} catch(ClassNotFoundException e) {
+			e.printStackTrace();
+		}
+	}
+}

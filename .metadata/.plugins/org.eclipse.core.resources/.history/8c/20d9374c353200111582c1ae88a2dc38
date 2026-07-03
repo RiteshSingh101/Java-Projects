@@ -1,0 +1,58 @@
+package com.mca.ritesh;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.sql.ResultSet;
+
+public class Fetch {
+	public static void main(String[] args) {
+		try {
+			String url = "jdbc:postgresql://localhost:5432/College";
+			String user = "postgres";
+			String password = "root";
+			
+			System.out.println("JDBC Connection...");
+			//Step 1: Load the Driver
+			Class.forName("org.postgresql.Driver");
+			System.out.println("Driver loaded");
+			
+			//Step 2: Establish the connection
+			Connection con = DriverManager.getConnection(url,user,password);
+			System.out.println("Connection Establish");
+			
+			//Step 3: Create a Statement
+			Statement stm = con.createStatement();
+			
+			//Step 4: Execute the query
+			String query = "SELECT * FROM dept2";
+			
+			ResultSet rs = stm.executeQuery(query);	
+//			rs.next();
+//			System.out.println(rs.getInt(1));
+//			System.err.println(rs.getString(2));
+//			System.out.println(rs.getString(3));
+			
+			System.out.println("Record display");
+			while(rs.next()) {
+				System.out.println("Id: "+ rs.getInt(1));
+				System.out.println("Name: "+rs.getString(2));
+				System.out.println("Subject: "+rs.getString(3));
+				System.out.println("----------------");
+			}
+			
+			
+			//step 5: Close the connection
+			con.close();
+			System.out.println("Connection close");
+			
+			
+			
+		} catch(ClassNotFoundException e) {
+			e.printStackTrace();
+ 		} catch(SQLException e) {
+ 			e.printStackTrace();
+ 		}
+	}
+}

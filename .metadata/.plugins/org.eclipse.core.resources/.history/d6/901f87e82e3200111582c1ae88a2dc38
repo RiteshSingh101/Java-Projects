@@ -1,0 +1,15 @@
+package com.mca.ritesh;
+
+public class Update {
+	public static void main(String[] args) {
+		try {
+			String url = "jdbc:postgresql://localhost:5432/College";
+			String user = "postgres";
+			String password = "root";
+			Class.forName("org.postgresql.Driver");
+		} catch (ClassNotFoundException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+	}
+}

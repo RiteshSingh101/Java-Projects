@@ -1,0 +1,16 @@
+package com.mca.ritesh;
+
+public class Fetch {
+	public static void main(String[] args) {
+		try {
+			String url = "jdbc:postgresql://localhost:5432/College";
+			String user = "postgres";
+			String password = "root";
+			
+			System.out.println("JDBC Connection...");
+			Class.forName("org.postgresql.Driver");
+		} catch(ClassNotFoundException e) {
+			e.printStackTrace();
+		}
+	}
+}

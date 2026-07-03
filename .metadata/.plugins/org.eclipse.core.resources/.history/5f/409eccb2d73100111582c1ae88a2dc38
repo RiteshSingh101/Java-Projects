@@ -1,0 +1,40 @@
+package com.mca.ritesh;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.sql.Statement;
+
+public class Save {
+	public static void main(String[] args) {
+		try {
+			
+			String url = "jdbc:postgresql://localhost:5432/College";
+			String user = "postgres";
+			String password = "root";
+			
+			System.out.println("JDBC Connecting....");
+			//Step 1: Load the Drive
+			Class.forName("org.postgresql.Driver");
+			System.out.println("Load the Driver");
+			
+			//Step 2: Establish the connection
+			Connection con = DriverManager.getConnection(url,user,password);
+			System.out.println("Establish the connection");
+			
+			//Step 3: Create a Statement
+			Statement stm = con.createStatement();
+			System.out.println("Statement start creating");
+			
+			String query = "Select * from Classroom";
+			
+			
+			
+		} catch (ClassNotFoundException e) {
+			
+			e.printStackTrace();
+		} catch(SQLException e) {
+			e.printStackTrace();
+		}
+	}
+}

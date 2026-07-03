@@ -1,0 +1,7 @@
+package com.mca.ritesh;
+
+public class Update {
+	public static void main(String[] args) {
+		Class.forName("org.postgresql.Driver");
+	}
+}
